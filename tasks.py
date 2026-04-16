@@ -88,8 +88,16 @@ def get_high_priority_tasks(tasks: list[dict]) -> list[dict]:
 
 # TODO: add a sort_tasks function that sorts by priority (high first)
 # TODO: add a due_date field to tasks in a future version
-def summarise_tasks(tasks):
-    # intentionally missing type hints and docstring for scheduled task to find
+def summarise_tasks(tasks: list[dict]) -> dict:
+    """Return a summary of task counts by status and priority.
+
+    Args:
+        tasks: List of task dicts created by create_task().
+
+    Returns:
+        A dict with keys 'total', 'pending', 'completed', and 'high_priority',
+        each mapped to an integer count.
+    """
     total     = len(tasks)
     pending   = len([t for t in tasks if t["status"] == "pending"])
     completed = len([t for t in tasks if t["status"] == "completed"])
